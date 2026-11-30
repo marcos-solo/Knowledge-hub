@@ -67,7 +67,8 @@ or grant roles; provision memberships through trusted application administration
 
 Run `php artisan db:seed` to seed shared permissions, the global `Super Admin`
 role, and `Organization Admin`, `Editor`, and `Member` roles for existing
-organizations. The organization roles are team-scoped.
+organizations. The organization roles are team-scoped. Team context `0` is
+reserved for global super-admin assignments.
 
 To create or promote the initial super-admin during seeding, set
 `SUPER_ADMIN_EMAIL` and `SUPER_ADMIN_PASSWORD` in the deployment environment.

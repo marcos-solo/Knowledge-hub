@@ -47,7 +47,14 @@ class OrganizationApiTest extends TestCase
             'guard_name' => 'web',
             'team_id' => null,
         ]);
-        $user->assignRole($role);
+        $teamId = getPermissionsTeamId();
+        setPermissionsTeamId(User::SUPER_ADMIN_TEAM_ID);
+
+        try {
+            $user->assignRole($role);
+        } finally {
+            setPermissionsTeamId($teamId);
+        }
 
         $this->withToken($user->createToken('admin')->plainTextToken)
             ->getJson("/api/organizations/{$organization->id}")

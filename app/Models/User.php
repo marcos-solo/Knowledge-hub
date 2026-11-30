@@ -14,6 +14,8 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, HasRoles, Notifiable;
 
+    public const SUPER_ADMIN_TEAM_ID = 0;
+
     protected $fillable = [
         'name',
         'email',
@@ -43,7 +45,7 @@ class User extends Authenticatable
     public function isSuperAdmin(): bool
     {
         $teamId = getPermissionsTeamId();
-        setPermissionsTeamId(null);
+        setPermissionsTeamId(self::SUPER_ADMIN_TEAM_ID);
         $this->unsetRelation('roles');
 
         try {

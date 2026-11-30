@@ -40,6 +40,7 @@ class RolePermissionSeederTest extends TestCase
 
             setPermissionsTeamId(null);
             $superAdmin = User::factory()->create();
+            setPermissionsTeamId(User::SUPER_ADMIN_TEAM_ID);
             $superAdmin->assignRole(Role::findByName('Super Admin', 'web'));
 
             setPermissionsTeamId($organization->id);

@@ -101,6 +101,13 @@ class RolePermissionSeeder extends Seeder
             ]
         );
 
-        $user->assignRole($role);
+        $teamId = getPermissionsTeamId();
+        setPermissionsTeamId(User::SUPER_ADMIN_TEAM_ID);
+
+        try {
+            $user->assignRole($role);
+        } finally {
+            setPermissionsTeamId($teamId);
+        }
     }
 }
